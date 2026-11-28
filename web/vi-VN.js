@@ -1034,6 +1034,17 @@
     "Zoom in (+)": "Phóng to (+)",
     "Zoom out": "Thu nhỏ",
     "Zoom out (-)": "Thu nhỏ (-)"
+,
+    "Analyzed": "Đã phân tích",
+    "Editing": "Đang chỉnh sửa",
+    "Waiting for user input...": "Đang chờ phản hồi của bạn...",
+    "Allow write access to this path?": "Cho phép quyền ghi vào đường dẫn này?",
+    "Yes, allow this time": "Có, chỉ lần này",
+    "Yes, and always allow in this conversation": "Có, và luôn cho phép trong cuộc trò chuyện này",
+    "Yes, and always allow in this project": "Có, và luôn cho phép trong dự án này",
+    "Yes, and always allow": "Có, và luôn cho phép",
+    "No": "Không",
+    "(tell the agent what to do instead)": "(nhập hướng dẫn khác cho tác nhân)"
   };
 
   const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "CODE", "PRE", "TEXTAREA", "NOSCRIPT"]);
@@ -1041,8 +1052,11 @@
   function translateText(text) {
     if (!text) return text;
     const trimmed = text.trim();
-    if (!trimmed || !DICT[trimmed]) return text;
-    return text.replace(trimmed, DICT[trimmed]);
+    if (!trimmed) return text;
+    if (DICT[trimmed]) return text.replace(trimmed, DICT[trimmed]);
+    const mThought = trimmed.match(/^Thought for (.+)$/);
+    if (mThought) return text.replace(trimmed, "Đã suy nghĩ trong " + mThought[1]);
+    return text;
   }
 
   function translateNode(node) {
