@@ -92,7 +92,28 @@
     "Offline": "Ngoại tuyến",
     "Online": "Trực tuyến",
     "No results found": "Không tìm thấy kết quả",
-    "Empty": "Trống"
+    "Empty": "Trống",
+
+    // Projects & Agent Settings
+    "Projects": "Dự án",
+    "Configure agent execution, queued message delivery, and permissions.": "Cấu hình thực thi tác nhân, gửi tin nhắn hàng đợi và quyền hạn.",
+    "Execution": "Thực thi",
+    "Queued Messages": "Tin nhắn hàng đợi",
+    "Configure when follow-up messages are sent.": "Cấu hình thời điểm gửi tin nhắn tiếp theo.",
+    "Queue": "Xếp hàng đợi",
+    "Send Immediately": "Gửi ngay lập tức",
+    "Keyboard shortcuts": "Phím tắt",
+    "Global Permissions": "Quyền hạn chung",
+    "Security Preset": "Mức bảo mật",
+    "Controls the actions the agent can take.": "Kiểm soát các hành động tác nhân có thể thực hiện.",
+    "Custom": "Tùy chỉnh",
+    "Outside of folders file access policy": "Chính sách truy cập tệp ngoài thư mục",
+    "Configures how the agent tries to access files outside of its working folders.": "Cấu hình cách tác nhân truy cập tệp bên ngoài thư mục làm việc.",
+    "Always Ask": "Luôn hỏi",
+    "Terminal Command Auto Execution": "Tự động chạy lệnh Terminal",
+    "Controls whether terminal commands require your approval before running.": "Kiểm soát việc lệnh terminal có cần bạn phê duyệt trước khi chạy hay không.",
+    "Proceed In Sandbox": "Chạy trong Sandbox",
+    "Enable Sandbox Mode (Preview)": "Bật chế độ Sandbox (Xem trước)"
   };
 
   const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "CODE", "PRE", "TEXTAREA", "NOSCRIPT"]);
