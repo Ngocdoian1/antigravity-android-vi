@@ -1047,6 +1047,17 @@
     "(tell the agent what to do instead)": "(nhập hướng dẫn khác cho tác nhân)"
   };
 
+
+  const PREFIX_DICT = [
+    ["Run until the specified goal is completely finishe", "Chạy liên tục cho đến khi hoàn thành mục tiêu đã đặt"],
+    ["Run an instruction on a recurring schedule", "Chạy một chỉ dẫn theo lịch trình lặp lại"],
+    ["Invoke a browser agent for web tasks", "Gọi tác nhân trình duyệt để xử lý tác vụ web"],
+    ["Interview me to align on a plan", "Phỏng vấn nhanh để thống nhất kế hoạch"],
+    ["Invoke a team of agents to auton", "Gọi một nhóm tác nhân tự động làm việc"],
+    ["Reflect on recent successes or corrections to", "Ghi nhớ các lần sửa lỗi hoặc thành công gần đây"],
+    ["Comprehensive guide and refer", "Hướng dẫn chi tiết và tài liệu tham khảo"]
+  ];
+
   const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "CODE", "PRE", "TEXTAREA", "NOSCRIPT"]);
 
   function translateText(text) {
@@ -1054,6 +1065,9 @@
     const trimmed = text.trim();
     if (!trimmed) return text;
     if (DICT[trimmed]) return text.replace(trimmed, DICT[trimmed]);
+    for (const [pre, vi] of PREFIX_DICT) {
+      if (trimmed.startsWith(pre)) return text.replace(trimmed, vi);
+    }
     const mThought = trimmed.match(/^Thought for (.+)$/);
     if (mThought) return text.replace(trimmed, "Đã suy nghĩ trong " + mThought[1]);
     return text;
